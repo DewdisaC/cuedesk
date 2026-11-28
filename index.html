@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CueDesk — Automated assistant</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <p class="mark">CueDesk</p>
+      <h1>An automated assistant for the desk queue.</h1>
+    </div>
+    <p id="api-status" class="status">Checking API…</p>
+  </header>
+  <p class="note">Sample requests for a portfolio demo. Local playbooks only. CueDesk does not call a remote AI model.</p>
+
+  <section class="stats" aria-label="Queue summary">
+    <article>
+      <p class="label">Waiting</p>
+      <p class="figure" id="waiting">0</p>
+    </article>
+    <article>
+      <p class="label">Handled by assistant</p>
+      <p class="figure good" id="handled">0</p>
+    </article>
+    <article>
+      <p class="label">Needs a person</p>
+      <p class="figure warn" id="people">0</p>
+    </article>
+    <article>
+      <p class="label">Minutes saved</p>
+      <p class="figure" id="minutes">0</p>
+    </article>
+  </section>
+
+  <main>
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Queue</h2>
+        <div class="actions">
+          <div class="filters" id="filters">
+            <button type="button" class="chip on" data-filter="All">All</button>
+            <button type="button" class="chip" data-filter="waiting">Waiting</button>
+            <button type="button" class="chip" data-filter="assistant">Handled</button>
+            <button type="button" class="chip" data-filter="person">Person</button>
+          </div>
+          <button type="button" id="run" class="run">Run assistant</button>
+        </div>
+      </div>
+      <div id="rows" class="rows"></div>
+      <form id="composer" class="composer">
+        <input id="request" name="request" maxlength="180" placeholder="Ask the assistant. Try: Book a desk for the Monday standup" autocomplete="off">
+        <button type="submit">Send</button>
+      </form>
+    </section>
+  </main>
+  <p id="toast" class="toast" role="status"></p>
+  <script src="app.js"></script>
+</body>
+</html>

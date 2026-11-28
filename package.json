@@ -1,0 +1,9 @@
+{
+  "name": "cuedesk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfolio demo of a local automated assistant that runs desk playbooks on sample requests.",
+  "scripts": {
+    "start": "node backend/server.js"
+  }
+}
